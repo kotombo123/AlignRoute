@@ -15,7 +15,7 @@ Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu 
 | **1 — API i frontend** | Ziemek |
 | **2 — MCP i solver** | Konrad |
 | **3 — RAG i Explorer** | Kamila |
-| **4 — Planista i ewaluacja** | |
+| **4 — Planista i ewaluacja** | Mateusz |
 
 ### Etap 1 — do piątku 18.12.2026, przed świętami
 
