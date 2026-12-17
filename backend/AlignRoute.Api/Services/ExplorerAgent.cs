@@ -104,7 +104,9 @@ public class ExplorerAgent
         using var content = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json");
         using var response = await _httpClient.PostAsync(endpointUrl, content);
         var responseBody = await response.Content.ReadAsStringAsync();
-
+        
+        _logger.LogInformation("================ SUROWY JSON ===========\n{Body}", responseBody);
+        
         if (!response.IsSuccessStatusCode)
         {
             _logger.LogError("Błąd API PSNC ({StatusCode}): {Body}", response.StatusCode, responseBody);

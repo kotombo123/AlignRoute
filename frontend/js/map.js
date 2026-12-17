@@ -1,16 +1,16 @@
-// map.js — Leaflet / OpenStreetMap integration
+// map.js -- Leaflet / OpenStreetMap integration
 
 var TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 var TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 var DAY_COLORS = [
-  '#0EA5E9', // day 1 — primary blue
-  '#F59E0B', // day 2 — amber
-  '#22C55E', // day 3 — green
-  '#8B5CF6', // day 4 — purple
-  '#EF4444', // day 5 — red
-  '#EC4899', // day 6 — pink
-  '#14B8A6', // day 7 — teal
+  '#0EA5E9', // day 1 - primary blue
+  '#F59E0B', // day 2 - amber
+  '#22C55E', // day 3 - green
+  '#8B5CF6', // day 4 - purple
+  '#EF4444', // day 5 - red
+  '#EC4899', // day 6 - pink
+  '#14B8A6', // day 7 - teal
 ];
 
 /**
@@ -23,12 +23,12 @@ var DAY_COLORS = [
  */
 function initMap(containerId, lat, lon, zoom) {
   if (typeof L === 'undefined') {
-    console.warn('[Map] Leaflet not loaded — map features disabled.');
+    console.warn('[Map] Leaflet not loaded -- map features disabled.');
     return null;
   }
   var container = L.DomUtil.get(containerId);
-  if (container != null && container._leaflet_id !== null) {
-      container.outerHTML = container.outerHTML;
+  if (container != null && container._leaflet_id != null) {
+    container.outerHTML = container.outerHTML;
   }
   var map = L.map(containerId, {
     scrollWheelZoom: true,

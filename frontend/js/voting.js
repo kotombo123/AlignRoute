@@ -1,4 +1,4 @@
-// voting.js — Voting screen logic: card rendering, swipe, exclusions
+// voting.js -- Voting screen logic: card rendering, swipe, exclusions
 
 var currentSwipeCleanup = null;
 
@@ -8,6 +8,19 @@ var currentSwipeCleanup = null;
 function showVoting() {
   updateState({ currentCardIndex: 0, votes: {}, excludedCategories: [] });
   navigateTo('voting');
+
+  var doneBtn = document.getElementById('voting-done-btn');
+  if (doneBtn) {
+    doneBtn.disabled = false;
+    doneBtn.textContent = window.i18n.t('voting.done', state.language);
+  }
+
+  var endBtn = document.getElementById('voting-end-btn');
+  if (endBtn) {
+    endBtn.disabled = false;
+    endBtn.textContent = window.i18n.t('voting.end', state.language);
+  }
+
   renderExclusionChips();
   updateVotingProgress();
   renderCurrentCard();
@@ -273,10 +286,14 @@ function recordVote(isPositive) {
   updateState({ votes: newVotes, currentCardIndex: state.currentCardIndex + 1 });
 
   window.api.castVote(state.sessionId, state.participantId, attraction.id, isPositive)
-    .catch(function () {});
+    .catch(function (err) {
+      console.error('Failed to cast vote:', err);
+      showToast((err && err.userMessage) || window.i18n.t('error.generic', state.language));
+    });
 
   renderCurrentCard();
   updateVotingProgress();
+  updateVotingSidebar();
 }
 
 /**
@@ -309,7 +326,7 @@ function updateVotingSidebar() {
   });
 }
 
-// ── Category Exclusions ───────────────────────────────────────────
+// -- Category Exclusions --
 
 /**
  * Render category exclusion chips.
