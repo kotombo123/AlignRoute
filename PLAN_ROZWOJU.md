@@ -12,7 +12,7 @@ Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu 
 
 | Osoba | Kto |
 |---|---|
-| **1 — API i frontend** | |
+| **1 — API i frontend** | Ziemek |
 | **2 — MCP i solver** | |
 | **3 — RAG i Explorer** | Kamila |
 | **4 — Planista i ewaluacja** | |
