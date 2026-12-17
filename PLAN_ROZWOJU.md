@@ -27,6 +27,14 @@ Na początku Osoba 1 wystawia jeden PR ze wspólnymi DTO i interfejsami z M0. Us
 
 Osoba 1 może użyć mocków do sprawdzenia nowych widoków, zanim odpowiednie moduły będą gotowe. Na przykład tymczasowa odpowiedź Planisty z przykładowym planem pozwala sprawdzić, czy ekran poprawnie pokazuje kolejne dni i czasy wizyt. Dotychczasowy ekran odkrywania atrakcji dalej korzysta z prawdziwego połączenia z PSNC. Pod koniec etapu podpinamy docelowego Explorera i Planistę i sprawdzamy cały przepływ od odkrywania atrakcji przez głosowanie po gotowy plan.
 
+| Osoba | Kto |
+|---|---|
+| **1 — API i frontend** | |
+| **2 — MCP i solver** | |
+| **3 — RAG i Explorer** | Kamila |
+| **4 — Planista i ewaluacja** | |
+
+
 | Osoba | Zadanie |
 |---|---|
 | **1 — API i frontend** | Podpiąć Explorer i Planistę do istniejących endpointów, zapisywać i odczytywać aktualny plan oraz pokazać czasy wizyt na kartach i plan według dni w wynikach. |
