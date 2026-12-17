@@ -8,7 +8,7 @@
 
 AlignRoute pomaga grupie wybrać atrakcje i ułożyć wycieczkę dzień po dniu. Dziś aplikacja zbiera głosy, ekran wyników pokazuje głosy bieżącego użytkownika, a przycisk generowania planu zwraca stały komunikat. Docelowo Explorer dostarczy atrakcje ze współrzędnymi i szacowanym czasem wizyty, a Planista wywoła solver, który ułoży plan z głosów grupy, uwzględniając czas wizyt i przejść.
 
-Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu zostajemy na `.NET 9`. Każdy udostępnia link do swojej gałęzi i krótki opis uruchomienia. W tym podziale krok M0 z harmonogramu integracji przypada na początek etapu 2.
+Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu używamy na `.NET 10`. Każdy udostępnia link do swojej gałęzi i krótki opis uruchomienia. W tym podziale krok M0 z harmonogramu integracji przypada na początek etapu 2.
 
 | Osoba | Kto |
 |---|---|
