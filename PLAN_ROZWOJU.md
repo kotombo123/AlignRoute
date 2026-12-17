@@ -10,6 +10,13 @@ AlignRoute pomaga grupie wybrać atrakcje i ułożyć wycieczkę dzień po dniu.
 
 Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu zostajemy na `.NET 9`. Każdy udostępnia link do swojej gałęzi i krótki opis uruchomienia. W tym podziale krok M0 z harmonogramu integracji przypada na początek etapu 2.
 
+| Osoba | Kto |
+|---|---|
+| **1 — API i frontend** | |
+| **2 — MCP i solver** | |
+| **3 — RAG i Explorer** | Kamila |
+| **4 — Planista i ewaluacja** | |
+
 ### Etap 1 — do piątku 18.12.2026, przed świętami
 
 **Na jutro pokazujemy dwie rzeczy.** W aplikacji dwie osoby głosują w jednej sesji i na ekranie wyników widać wspólne `1 Tak · 1 Nie`. Osobno uruchamiamy prototyp, który z przykładowych głosów i czasów wizyt wybiera atrakcje mieszczące się w jednym dniu.
@@ -26,14 +33,6 @@ Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu 
 Na początku Osoba 1 wystawia jeden PR ze wspólnymi DTO i interfejsami z M0. Ustalenia robimy w komentarzach do PR-a. Potem każdy rozwija swoją docelową implementację na własnej gałęzi.
 
 Osoba 1 może użyć mocków do sprawdzenia nowych widoków, zanim odpowiednie moduły będą gotowe. Na przykład tymczasowa odpowiedź Planisty z przykładowym planem pozwala sprawdzić, czy ekran poprawnie pokazuje kolejne dni i czasy wizyt. Dotychczasowy ekran odkrywania atrakcji dalej korzysta z prawdziwego połączenia z PSNC. Pod koniec etapu podpinamy docelowego Explorera i Planistę i sprawdzamy cały przepływ od odkrywania atrakcji przez głosowanie po gotowy plan.
-
-| Osoba | Kto |
-|---|---|
-| **1 — API i frontend** | |
-| **2 — MCP i solver** | |
-| **3 — RAG i Explorer** | Kamila |
-| **4 — Planista i ewaluacja** | |
-
 
 | Osoba | Zadanie |
 |---|---|
