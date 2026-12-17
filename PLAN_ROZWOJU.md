@@ -312,7 +312,7 @@ backend/
      2. Odczytaj MCP Resource `geo://categories/duration-defaults`.
      3. Dla kandydatów wywołaj RAG `search_travel_knowledge`, aby ustalić realny `estimatedVisitMinutes`, podtyp i wskazówki praktyczne.
      4. Jeśli RAG ma wiarygodny wynik → `durationSource = "rag"`, `isVerified = true`, zapisz `sourceCitations`. Jeśli brak danych → użyj wartości z zasobu domyślnego (`durationSource = "category_default"`, `isVerified = false`) bez halucynacji (UC-02 3b).
-     5. Zwróć Structured Output (`ExploreResult`, 8–15 atrakcji w języku sesji PL/EN) + `DecisionTrace`.
+     5. Zwróć Structured Output (`ExploreResult`, 8–15 atrakcji z opisami po angielsku) + `DecisionTrace`.
 
 **Kryterium „Done” Osoby 3:** `ExplorerAgent` zwraca atrakcje ze współrzędnymi z MCP i realistycznymi czasami zwiedzania popartymi cytatami z RAG (np. Forum Romanum ~180 min vs mały kościół ~15–20 min), a dla małego nieznanego miasta stosuje bezpieczny fallback bez zmyślania.
 
@@ -335,7 +335,7 @@ backend/
      4. Jeśli solver wykryje wolne bloki (≥ 120 min) → wywołaj MCP `find_nearby_places` i dodaj opcjonalne propozycje.
      5. Odpytaj RAG (`search_travel_knowledge`) o praktyczne wskazówki logistyczne (bilety, godziny szczytu) do wybranych atrakcji.
      6. Wywołaj `validate_itinerary` (przy błędzie → iteracja naprawcza).
-     7. Zwróć Structured Output (`PlanResult`) z czytelnym podsumowaniem i wyjaśnieniem pozycji z listy rezerwowej (PL/EN).
+      7. Zwróć Structured Output (`PlanResult`) z podsumowaniem i wyjaśnieniem pozycji z listy rezerwowej po angielsku.
    - `skills/itinerary-refinement/SKILL.md` (**Human-in-the-Loop**):
      - Interpretuje polecenie w języku naturalnym (np. *„przenieś Wawel na dzień 2, a w dzień 1 daj coś krótszego”*), tłumaczy na parametry solvera (`pinnedDay`, `excludedIds`, `includeReserveId`), uruchamia solver + walidator i zwraca **propozycję zmiany do potwierdzenia** (nigdy nie nadpisuje planu samodzielnie; jeśli prośba łamie budżet czasu, jasno tłumaczy dlaczego).
 3. **Pakiet Ewaluacji, Bezpieczeństwa i Benchmark Modeli (`AlignRoute.Evaluation` — xUnit + `Microsoft.Extensions.AI.Evaluation`):**

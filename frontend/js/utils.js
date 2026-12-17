@@ -143,14 +143,13 @@ function debounce(fn, delay) {
 /**
  * Format a duration label (e.g. "3 days" / "1 day").
  * @param {number} days
- * @param {string} lang
  * @returns {string}
  */
-function formatDuration(days, lang) {
+function formatDuration(days) {
   if (days === 1) {
-    return '1 ' + window.i18n.t('create.duration.day', lang);
+    return '1 day';
   }
-  return days + ' ' + window.i18n.t('create.duration.days', lang);
+  return days + ' days';
 }
 
 /**

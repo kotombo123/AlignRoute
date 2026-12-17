@@ -61,14 +61,13 @@ function apiFetch(path, options) {
 
 // ── Sessions ──────────────────────────────────────────────────────
 
-function createSession(destination, durationDays, nickname, language) {
+function createSession(destination, durationDays, nickname) {
   return apiFetch('/sessions', {
     method: 'POST',
     body: JSON.stringify({
       destination: destination,
       durationDays: durationDays,
       organizerNickname: nickname,
-      language: language,
     }),
   });
 }

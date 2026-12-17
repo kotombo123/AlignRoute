@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,10 +33,6 @@
     <div class="nav__inner">
       <div class="nav__logo" id="nav-logo" role="button" tabindex="0"
            aria-label="AlignRoute home">AlignRoute</div>
-      <div class="nav__actions">
-        <button class="btn btn--lang" id="lang-toggle" type="button"
-                aria-label="Switch language" data-i18n="nav.language">EN</button>
-      </div>
     </div>
   </nav>
 
@@ -68,19 +64,17 @@
         </div>
 
         <div class="hero__content">
-          <h1 class="entrance" data-i18n="hero.headline">Jedna trasa dla całej grupy</h1>
-          <p class="hero__sentence entrance" data-delay="1" data-i18n="hero.sentence">Wybierz destynację, przesuń karty, a AI ułoży plan dnia po dniu.</p>
-          <button class="btn btn--primary entrance" data-delay="2" id="cta-plan" type="button"
-                  data-i18n="hero.cta">Zaplanuj wyjazd</button>
+          <h1 class="entrance">One route for the whole group</h1>
+          <p class="hero__sentence entrance" data-delay="1">Pick a destination, swipe the cards, and AI builds your day-by-day plan.</p>
+          <button class="btn btn--primary entrance" data-delay="2" id="cta-plan" type="button">Plan a trip</button>
 
           <!-- Join by code -->
           <div class="hero__join entrance" data-delay="3">
             <div class="hero__join-row">
               <input class="hero__join-input" type="text" id="hero-join-code"
                      maxlength="10" autocomplete="off" spellcheck="false"
-                     data-i18n-placeholder="hero.join.placeholder" placeholder="Wpisz kod grupy">
-              <button class="btn btn--secondary btn--sm" id="hero-join-btn" type="button"
-                      data-i18n="hero.join.btn">Dołącz</button>
+                     placeholder="Enter team code">
+              <button class="btn btn--secondary btn--sm" id="hero-join-btn" type="button">Join</button>
             </div>
           </div>
 
@@ -88,25 +82,25 @@
           <div class="demo" id="demo-card-wrap">
             <div class="demo__card" id="demo-card">
               <div class="demo__card-body">
-                <div class="demo__card-name">Smok Wawelski</div>
+                <div class="demo__card-name">Wawel Dragon</div>
                 <div class="demo__card-loc">Krakow</div>
-                <div class="demo__card-desc" data-i18n="demo.desc">Legendarna rzeźba smoka ziejącego ogniem u stóp Wawelu.</div>
+                <div class="demo__card-desc">Legendary fire-breathing dragon sculpture at the foot of Wawel Hill.</div>
               </div>
               <div class="card__overlay card__overlay--yes" aria-hidden="true">
-                <span class="card__overlay-label" aria-hidden="true">TAK</span>
+                <span class="card__overlay-label" aria-hidden="true">YES</span>
               </div>
               <div class="card__overlay card__overlay--no" aria-hidden="true">
-                <span class="card__overlay-label" aria-hidden="true">NIE</span>
+                <span class="card__overlay-label" aria-hidden="true">NO</span>
               </div>
             </div>
             <div class="demo__result" id="demo-result"></div>
           </div>
-          <div class="demo__hint entrance" data-delay="4" data-i18n="demo.hint">przesuń kartę w lewo lub prawo</div>
+          <div class="demo__hint entrance" data-delay="4">swipe the card left or right</div>
 
           <div class="hero__links entrance" data-delay="4">
-            <a href="#howit" data-i18n="hero.link.how">Jak to działa</a>
-            <a href="#features" data-i18n="hero.link.features">Funkcje</a>
-            <a href="#team" data-i18n="hero.link.team">Zespół</a>
+            <a href="#howit">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#team">Team</a>
           </div>
         </div>
       </div>
@@ -122,46 +116,46 @@
     <section class="howit" id="howit">
       <div class="howit__grid">
         <div class="howit__text">
-          <h2 class="entrance" data-i18n="howit.heading">Twoja podróż, wydrukowana</h2>
-          <p class="entrance" data-delay="1" data-i18n="howit.paragraph">Od pomysłu do gotowego planu w kilka minut. Wybierz kierunek, a reszta dzieje się sama.</p>
+          <h2 class="entrance">Your trip, printed</h2>
+          <p class="entrance" data-delay="1">From idea to finished plan in minutes. Pick a direction, and the rest happens on its own.</p>
         </div>
         <div class="howit__slip-area">
           <div class="howit__slip entrance">
             <div class="slip__section">
-              <div class="slip__time" data-i18n="howit.arrival">Przyjazd</div>
+              <div class="slip__time">Arrival</div>
               <div class="slip__row">
-                <span data-i18n="howit.choose">Wybierz cel podrozy</span>
+                <span>Choose your destination</span>
                 <span class="slip__dots" aria-hidden="true"></span>
                 <span>2 min</span>
               </div>
               <div class="slip__row">
-                <span data-i18n="howit.explore">AI przeszukuje okolicy</span>
+                <span>AI explores the area</span>
                 <span class="slip__dots" aria-hidden="true"></span>
                 <span>2 min</span>
               </div>
             </div>
             <div class="slip__section">
-              <div class="slip__time" data-i18n="howit.midday">Poludnie</div>
+              <div class="slip__time">Midday</div>
               <div class="slip__row">
-                <span data-i18n="howit.swipe">Grupa przesuwa karty</span>
+                <span>Group swipes on cards</span>
                 <span class="slip__dots" aria-hidden="true"></span>
                 <span>5 min</span>
               </div>
               <div class="slip__row">
-                <span data-i18n="howit.tally">Glosy zliczone</span>
+                <span>Votes tallied</span>
                 <span class="slip__dots" aria-hidden="true"></span>
                 <span>5 min</span>
               </div>
             </div>
             <div class="slip__section">
-              <div class="slip__time" data-i18n="howit.departure">Wyjazd</div>
+              <div class="slip__time">Departure</div>
               <div class="slip__row">
-                <span data-i18n="howit.build">AI buduje trase</span>
+                <span>AI builds the route</span>
                 <span class="slip__dots" aria-hidden="true"></span>
-                <span data-i18n="howit.instant">natychmiast</span>
+                <span>instant</span>
               </div>
             </div>
-            <div class="slip__final" data-i18n="howit.final">Jedna trasa, uzgodniona</div>
+            <div class="slip__final">One route, aligned</div>
           </div>
         </div>
       </div>
@@ -169,16 +163,16 @@
 
     <!-- Section 2: Features — Stacking colour sheets -->
     <section class="features" id="features">
-      <h2 class="features__heading entrance" data-i18n="features.heading">Co robi AlignRoute</h2>
+      <h2 class="features__heading entrance">What AlignRoute does</h2>
       <div class="features__stack">
 
         <!-- Sheet 1: AI Explorer -->
         <div class="features__sheet features__sheet--surface">
           <div class="sheet__top">
-            <span class="sheet__name entrance" data-i18n="features.ai.name">AI Explorer</span>
+            <span class="sheet__name entrance">AI Explorer</span>
           </div>
           <div class="sheet__content">
-            <p class="sheet__desc entrance" data-delay="1" data-i18n="features.ai.desc">AI odnajduje to, co warte zobaczenia</p>
+            <p class="sheet__desc entrance" data-delay="1">AI finds what's worth seeing</p>
             <div class="sheet__ui">
               <div class="ui-explore" data-ui="explorer">
                 <div class="ui-explore__search">Krakow</div>
@@ -206,10 +200,10 @@
         <!-- Sheet 2: Group Voting -->
         <div class="features__sheet features__sheet--ink">
           <div class="sheet__top">
-            <span class="sheet__name entrance" data-i18n="features.voting.name">Głosowanie grupy</span>
+            <span class="sheet__name entrance">Group Voting</span>
           </div>
           <div class="sheet__content">
-            <p class="sheet__desc entrance" data-delay="1" data-i18n="features.voting.desc">Jedno przesunięcie na znajomego</p>
+            <p class="sheet__desc entrance" data-delay="1">One swipe per friend</p>
             <div class="sheet__ui">
               <div class="ui-vote" data-ui="voting">
                 <div class="ui-vote__card">
@@ -233,10 +227,10 @@
         <!-- Sheet 3: Smart Route -->
         <div class="features__sheet features__sheet--accent">
           <div class="sheet__top">
-            <span class="sheet__name entrance" data-i18n="features.route.name">Inteligentna trasa</span>
+            <span class="sheet__name entrance">Smart Route</span>
           </div>
           <div class="sheet__content">
-            <p class="sheet__desc entrance" data-delay="1" data-i18n="features.route.desc">Zoptymalizowane dni pod względem odległości</p>
+            <p class="sheet__desc entrance" data-delay="1">Distance-optimized days</p>
             <div class="sheet__ui">
               <div class="ui-route" data-ui="itinerary">
                 <div class="ui-route__day">Day 1</div>
@@ -264,17 +258,17 @@
 
     <!-- Section 3: Team — Founder's letter -->
     <section class="letter" id="team">
-      <h2 class="letter__heading entrance" data-i18n="letter.heading">Od zespołu</h2>
+      <h2 class="letter__heading entrance">From the team</h2>
       <div class="letter__paper entrance">
         <div class="letter__avatar" aria-hidden="true"><span>AR</span></div>
         <div class="letter__body">
-          <p data-i18n="letter.p1">AlignRoute powstal po wycieczce do Barcelony, ktora prawie sie nie udala. Piec osob, piec roznych pomyslow na kazdy dzien. Polowa grupy chciala na plaze, reszta do muzeum.</p>
-          <p data-i18n="letter.p2">Spedzilismy wiecej czasu na kloceniu sie niz na zwiedzaniu. Po powrocie pomyslielismy — musi byc lepszy sposob.</p>
-          <p data-i18n="letter.p3">Zaczelismy od prostego pytania: co jesli kazdy moze zaglosowac na atrakcje, ktore go interesuja, a algorytm ulozy z tego sensowna trase?</p>
-          <p data-i18n="letter.p4">Tak powstal AlignRoute. Aplikacja, ktora zamienia chaos grupowego planowania w jeden, uzgodniony plan podrozy.</p>
-          <p data-i18n="letter.p5">Mamy nadzieje, ze Wasze wyjazdy beda latwiejsze niz nasz pierwszy.</p>
+          <p>AlignRoute started after a trip to Barcelona that almost didn't happen. Five people, five different ideas for every day. Half the group wanted the beach, the rest wanted museums.</p>
+          <p>We spent more time arguing than sightseeing. When we got back, we thought — there has to be a better way.</p>
+          <p>We started with a simple question: what if everyone could vote on the attractions they care about, and an algorithm would build a sensible route from those votes?</p>
+          <p>That's how AlignRoute was born. An app that turns the chaos of group planning into one aligned travel plan.</p>
+          <p>We hope your trips go smoother than our first one.</p>
         </div>
-        <div class="letter__sign" data-i18n="letter.sign">— Zespol AlignRoute</div>
+        <div class="letter__sign">— The AlignRoute Team</div>
         <div class="letter__names">
           <span>Kamila Wachulec</span>
           <span>Mateusz Rutkowski</span>
@@ -305,8 +299,8 @@
       </div>
       <div class="cta__band">
         <div class="cta__text entrance">
-          <span data-i18n="cta.text">Zaplanuj następną podróż razem</span><br>
-          <a href="#" id="cta-start" class="cta__link" data-i18n="cta.link">Zacznij teraz</a>
+          <span>Plan your next trip together</span><br>
+          <a href="#" id="cta-start" class="cta__link">Start now</a>
         </div>
       </div>
     </section>
@@ -315,16 +309,16 @@
     <footer class="footer">
       <div class="footer__upper">
         <div class="footer__tile footer__tile--statement entrance">
-          <p class="footer__text" data-i18n="footer.statement">AlignRoute łączy podróżników w jedną trasę</p>
+          <p class="footer__text">AlignRoute connects travelers into one route</p>
           <small class="footer__legal">&copy; 2026</small>
         </div>
         <div class="footer__tile footer__tile--nav entrance" data-delay="1">
-          <a href="#howit" data-i18n="hero.link.how">Jak to działa</a>
-          <a href="#features" data-i18n="hero.link.features">Funkcje</a>
-          <a href="#team" data-i18n="hero.link.team">Zespół</a>
+          <a href="#howit">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#team">Team</a>
         </div>
-        <div class="footer__tile footer__tile--info entrance" data-delay="2" data-i18n="footer.project">
-          Projekt akademicki · 2026
+        <div class="footer__tile footer__tile--info entrance" data-delay="2">
+          Academic project · 2026
         </div>
         <div class="footer__tile footer__tile--contact">
           <a href="mailto:contact@alignroute.app">contact@alignroute.app</a>
@@ -333,7 +327,7 @@
       <div class="footer__lower">
         <div class="footer__tile footer__tile--wordmark entrance">AlignRoute</div>
         <div class="footer__tile footer__tile--cta entrance" id="footer-cta" data-delay="1">
-          <span data-i18n="footer.trip">Zaplanuj wyjazd</span>
+          <span>Plan a trip</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -348,40 +342,27 @@
   <div class="screen" id="screen-create" aria-hidden="true">
     <div class="form-screen">
       <div class="form-panel">
-        <h2 data-i18n="create.title">Nowa sesja</h2>
+        <h2>New Session</h2>
         <form id="create-form" novalidate>
           <div class="form-group">
-            <label class="form-label" for="create-destination" data-i18n="create.destination">Cel podrozy</label>
+            <label class="form-label" for="create-destination">Destination</label>
             <input class="form-input" type="text" id="create-destination" required autocomplete="off"
-                   data-i18n-placeholder="create.destination.placeholder" placeholder="np. Krakow, Barcelona...">
+                   placeholder="e.g. Krakow, Barcelona...">
           </div>
           <div class="form-group">
-            <label class="form-label" for="create-duration" data-i18n="create.duration">Czas trwania</label>
-            <div class="form-range-value" id="duration-value">3 dni</div>
+            <label class="form-label" for="create-duration">Trip duration</label>
+            <div class="form-range-value" id="duration-value">3 days</div>
             <input class="form-range" type="range" id="create-duration" min="1" max="7" value="3" step="1">
           </div>
           <div class="form-group">
-            <label class="form-label" for="create-nickname" data-i18n="create.nickname">Twoj pseudonim</label>
+            <label class="form-label" for="create-nickname">Your nickname</label>
             <input class="form-input" type="text" id="create-nickname" required autocomplete="off"
-                   data-i18n-placeholder="create.nickname.placeholder" placeholder="np. Jan">
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="create.language">Jezyk</label>
-            <div class="radio-group">
-              <label class="radio-option">
-                <input type="radio" name="session-lang" value="pl" checked>
-                <span>Polski</span>
-              </label>
-              <label class="radio-option">
-                <input type="radio" name="session-lang" value="en">
-                <span>English</span>
-              </label>
-            </div>
+                   placeholder="e.g. John">
           </div>
           <button class="btn btn--primary" type="submit" id="create-submit"
-                  style="width:100%" data-i18n="create.submit">Utworz sesje</button>
+                  style="width:100%">Create session</button>
           <button class="btn btn--ghost" type="button" id="create-back"
-                  style="width:100%;margin-top:12px" data-i18n="create.back">Powrot</button>
+                  style="width:100%;margin-top:12px">Back</button>
         </form>
       </div>
     </div>
@@ -391,37 +372,37 @@
   <div class="screen" id="screen-join" aria-hidden="true">
     <div class="form-screen">
       <div class="form-panel">
-        <h2 data-i18n="join.title">Dolacz do sesji</h2>
+        <h2>Join Session</h2>
         <div id="join-loading" style="text-align:center;padding:48px 0">
           <div class="spinner spinner--lg" style="margin:0 auto 16px"></div>
-          <p class="text-muted" data-i18n="join.loading">Ladowanie sesji...</p>
+          <p class="text-muted">Loading session...</p>
         </div>
         <div id="join-error" style="display:none;text-align:center;padding:48px 0">
-          <p class="text-muted" data-i18n="join.error">Nie znaleziono sesji.</p>
+          <p class="text-muted">Session not found.</p>
         </div>
         <div id="join-form-fields" style="display:none">
           <div id="join-info" style="margin-bottom:32px;padding:16px;background:var(--bg)">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="text-muted" style="font-size:var(--step-small)" data-i18n="join.destination">Cel podrozy</span>
+              <span class="text-muted" style="font-size:var(--step-small)">Destination</span>
               <strong id="join-destination"></strong>
             </div>
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="text-muted" style="font-size:var(--step-small)" data-i18n="join.duration">Czas trwania</span>
+              <span class="text-muted" style="font-size:var(--step-small)">Duration</span>
               <strong id="join-duration"></strong>
             </div>
             <div style="display:flex;justify-content:space-between">
-              <span class="text-muted" style="font-size:var(--step-small)" data-i18n="join.organizer">Organizator</span>
+              <span class="text-muted" style="font-size:var(--step-small)">Organizer</span>
               <strong id="join-organizer"></strong>
             </div>
           </div>
           <form id="join-form" novalidate>
             <div class="form-group">
-              <label class="form-label" for="join-nickname" data-i18n="join.nickname">Twoj pseudonim</label>
+              <label class="form-label" for="join-nickname">Your nickname</label>
               <input class="form-input" type="text" id="join-nickname" required autocomplete="off"
-                     data-i18n-placeholder="join.nickname.placeholder" placeholder="np. Jan">
+                     placeholder="e.g. John">
             </div>
             <button class="btn btn--primary" type="submit"
-                    style="width:100%" data-i18n="join.submit">Dolacz</button>
+                    style="width:100%">Join</button>
           </form>
         </div>
       </div>
@@ -433,34 +414,33 @@
     <div class="lobby">
       <div class="container container--narrow">
         <div class="lobby__header">
-          <h2 data-i18n="lobby.title">Poczekalnia</h2>
+          <h2>Waiting Room</h2>
           <div class="lobby__code-display">
             <div>
-              <div style="font-size:var(--step-small);color:var(--muted)" data-i18n="lobby.code">Kod sesji</div>
+              <div style="font-size:var(--step-small);color:var(--muted)">Session code</div>
               <div class="lobby__code" id="lobby-code"></div>
             </div>
             <button class="btn btn--secondary btn--sm" id="lobby-copy-btn"
-                    type="button" data-i18n="lobby.copy">Kopiuj</button>
+                    type="button">Copy</button>
           </div>
           <div class="lobby__share">
-            <span data-i18n="lobby.share">Udostepnij link</span>:
+            <span>Share link</span>:
             <span id="lobby-share-link" style="word-break:break-all"></span>
           </div>
         </div>
         <div class="lobby__columns">
           <div>
-            <h3 style="font-size:var(--step-small);color:var(--muted);margin-bottom:16px"
-                data-i18n="lobby.participants">Uczestnicy</h3>
+            <h3 style="font-size:var(--step-small);color:var(--muted);margin-bottom:16px">Participants</h3>
             <ul class="lobby__participants-list" id="lobby-participants-list"></ul>
           </div>
         </div>
         <div class="lobby__actions">
           <button class="btn btn--primary btn--lg" id="lobby-start-btn" type="button"
-                  style="display:none" data-i18n="lobby.start">Rozpocznij eksploracje</button>
+                  style="display:none">Start exploration</button>
         </div>
         <div class="lobby__waiting" id="lobby-waiting-msg" style="display:none">
           <span class="pulse-dot"></span>
-          <span data-i18n="lobby.waiting">Czekamy na organizatora...</span>
+          <span>Waiting for organizer...</span>
         </div>
       </div>
     </div>
@@ -471,7 +451,7 @@
     <div class="voting">
       <div class="container">
         <div class="voting__header">
-          <h2 data-i18n="voting.title">Glosowanie</h2>
+          <h2>Voting</h2>
           <div class="voting__progress">
             <span id="voting-progress-text">0/0</span>
             <div class="voting__progress-bar">
@@ -482,7 +462,7 @@
         <div class="voting__layout">
           <div class="voting__main">
             <div class="card-stack" id="card-stack">
-              <div class="card-stack__empty" data-i18n="voting.no.cards">Brak kart do glosowania</div>
+              <div class="card-stack__empty">No cards to vote on</div>
             </div>
             <div class="voting__buttons">
               <button class="vote-btn vote-btn--no" id="vote-no" type="button" aria-label="Vote no">
@@ -501,18 +481,18 @@
             </div>
             <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
               <button class="btn btn--secondary btn--sm" id="voting-done-btn" type="button"
-                      style="display:none" data-i18n="voting.done">Zakonczylem glosowanie</button>
+                      style="display:none">Done voting</button>
               <button class="btn btn--primary btn--sm" id="voting-end-btn" type="button"
-                      style="display:none" data-i18n="voting.end">Zakoncz glosowanie</button>
+                      style="display:none">End voting</button>
             </div>
           </div>
           <div class="voting__sidebar">
             <div class="voting__sidebar-section">
-              <h3 data-i18n="voting.exclude">Wyklucz kategorie</h3>
+              <h3>Exclude categories</h3>
               <div class="chips" id="exclusion-chips"></div>
             </div>
             <div class="voting__sidebar-section">
-              <h3 data-i18n="voting.participants">Uczestnicy</h3>
+              <h3>Participants</h3>
               <div id="voting-participants"></div>
             </div>
           </div>
@@ -526,15 +506,12 @@
     <div class="results">
       <div class="container">
         <div class="results__header">
-          <h2 data-i18n="results.title">Wyniki i plan podrozy</h2>
+          <h2>Results &amp; Itinerary</h2>
         </div>
         <div class="results__tabs" role="tablist">
-          <button class="results__tab results__tab--active" data-tab="summary" role="tab"
-                  data-i18n="results.summary">Podsumowanie glosowania</button>
-          <button class="results__tab" data-tab="itinerary" role="tab"
-                  data-i18n="results.itinerary">Plan dnia po dniu</button>
-          <button class="results__tab" data-tab="map" role="tab"
-                  data-i18n="results.map">Mapa</button>
+          <button class="results__tab results__tab--active" data-tab="summary" role="tab">Voting Summary</button>
+          <button class="results__tab" data-tab="itinerary" role="tab">Day-by-Day Plan</button>
+          <button class="results__tab" data-tab="map" role="tab">Map</button>
         </div>
         <div class="results__panel results__panel--active" id="results-panel-summary">
           <div class="results__vote-grid" id="results-vote-grid"></div>
@@ -548,7 +525,7 @@
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span data-i18n="results.copy">Kopiuj plan jako tekst</span>
+              <span>Copy plan as text</span>
             </button>
           </div>
         </div>
@@ -566,7 +543,6 @@
           crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script src="js/utils.js"></script>
-  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/signalr-client.js"></script>
   <script src="js/map.js"></script>

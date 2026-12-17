@@ -38,7 +38,6 @@ frontend/
 │   └── responsive.css      Mobile-first media queries
 ├── js/
 │   ├── app.js              Main app: state, routing, screen logic
-│   ├── i18n.js             Polish/English translations
 │   ├── api.js              Backend API communication
 │   ├── signalr-client.js   Real-time SignalR hub connection
 │   ├── swipe.js            Tinder-style card swipe engine
@@ -67,11 +66,9 @@ window.ALIGN_API_BASE = 'https://your-host/api';
 window.ALIGN_HUB_URL  = 'https://your-host/hub';
 ```
 
-## Language Support
+## Language
 
-The app supports Polish (PL) and English (EN). Toggle via the button in the navigation bar. Language preference is saved to localStorage.
-
-All UI strings use the i18n system in `js/i18n.js`. HTML elements use `data-i18n` attributes for automatic text replacement.
+The interface and newly generated attraction descriptions use English.
 
 ## Screens
 

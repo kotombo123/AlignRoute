@@ -73,7 +73,6 @@ AlignRoute/
     │   └── responsive.css       — Mobile-first breakpoints (640/768/1024/1280)
     ├── js/
     │   ├── app.js               — Routing, state, demo card, entrance observer
-    │   ├── i18n.js              — PL/EN tłumaczenia (58+ kluczy na język)
     │   ├── api.js               — REST client (localhost:5000/api)
     │   ├── signalr-client.js    — SignalR z auto-reconnect
     │   ├── swipe.js             — Touch/mouse drag engine

@@ -39,7 +39,7 @@ function bindVotingButtons() {
     doneBtn.addEventListener('click', function () {
       window.api.markDone(state.sessionId, state.participantId).catch(function () {});
       doneBtn.disabled = true;
-      doneBtn.textContent = window.i18n.t('voting.waiting', state.language);
+      doneBtn.textContent = 'Waiting for results...';
     });
   }
 
@@ -75,10 +75,7 @@ function updateVotingProgress() {
 
   var progressText = document.getElementById('voting-progress-text');
   if (progressText) {
-    progressText.textContent = window.i18n.t('voting.progress', state.language, {
-      current: current.toString(),
-      total: total.toString(),
-    });
+    progressText.textContent = current + '/' + total + ' cards';
   }
 
   var progressFill = document.getElementById('voting-progress-fill');
@@ -117,7 +114,7 @@ function renderCurrentCard() {
   if (state.currentCardIndex >= filtered.length) {
     var emptyDiv = document.createElement('div');
     emptyDiv.className = 'card-stack__empty';
-    emptyDiv.textContent = window.i18n.t('voting.no.cards', state.language);
+    emptyDiv.textContent = 'No cards to vote on';
     stack.appendChild(emptyDiv);
     updateVotingProgress();
     return;

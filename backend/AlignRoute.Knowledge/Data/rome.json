@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Borghese Gallery",
+    "aliases": ["Galleria Borghese", "Galeria Borghese"],
+    "subCategory": "major_museum",
+    "description": "Visits are limited to two hours, with exceptions for the 5:30 p.m. and 5:45 p.m. entry slots.",
+    "sourceUrl": "https://galleriaborghese.cultura.gov.it/en/info/",
+    "maxVisitMinutes": 120
+  },
+  {
+    "name": "Colosseum",
+    "aliases": ["Colosseo", "Koloseum"],
+    "subCategory": "archaeological_complex",
+    "description": "With the Colosseum, Roman Forum and Palatine ticket, the time limit applies to the Colosseum itself. Visit the Roman Forum and Palatine Hill separately within the ticket validity window.",
+    "sourceUrl": "https://colosseo.it/en/tickets/colosseum-roman-forum-palatine/",
+    "maxVisitMinutes": 75
+  },
+  {
+    "name": "Pantheon",
+    "aliases": ["Panteon"],
+    "subCategory": "church",
+    "description": "The opening in the center of the dome, called the oculus, lets natural light into the building.",
+    "sourceUrl": "https://turismoroma.it/en/places/pantheon",
+    "maxVisitMinutes": null
+  },
+  {
+    "name": "Trevi Fountain",
+    "aliases": ["Fontana di Trevi", "Fontanna di Trevi"],
+    "subCategory": "fountain",
+    "description": "Roman architect Nicola Salvi designed the present fountain. His design was selected in a competition announced in 1732.",
+    "sourceUrl": "https://turismoroma.it/en/places/trevi-fountain",
+    "maxVisitMinutes": null
+  }
+]

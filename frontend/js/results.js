@@ -17,7 +17,7 @@ function normalizeItinerary(data) {
       var parsed = JSON.parse(cleanString);
       rawDays = parsed.plan || [];
     } catch (err) {
-      console.error("Nie udało się odczytać wygenerowanego planu:", err);
+      console.error('Could not read the generated itinerary:', err);
     }
   }
   
@@ -99,13 +99,9 @@ function renderVoteSummary() {
     votesEl.className = 'vote-result-card__votes';
 
     if (voted === true) {
-      votesEl.innerHTML =
-        '<span class="vote-result-card__yes">' +
-        window.i18n.t('results.yes', state.language) + '</span>';
+      votesEl.innerHTML = '<span class="vote-result-card__yes">Yes</span>';
     } else if (voted === false) {
-      votesEl.innerHTML =
-        '<span class="vote-result-card__no">' +
-        window.i18n.t('results.no', state.language) + '</span>';
+      votesEl.innerHTML = '<span class="vote-result-card__no">No</span>';
     } else {
       votesEl.innerHTML = '<span style="color:var(--muted)">—</span>';
     }
@@ -141,7 +137,7 @@ function renderTimeline() {
 
     var label = document.createElement('div');
     label.className = 'timeline__day-label';
-    label.textContent = window.i18n.t('results.day', state.language) + ' ' + day.dayNumber;
+    label.textContent = 'Day ' + day.dayNumber;
 
     header.appendChild(badge);
     header.appendChild(label);
@@ -160,8 +156,7 @@ function renderTimeline() {
 
       var meta = document.createElement('div');
       meta.className = 'timeline__item-meta';
-      meta.textContent = attr.time + ' • ' + attr.duration +
-        ' ' + window.i18n.t('results.minutes', state.language);
+      meta.textContent = attr.time + ' • ' + attr.duration + ' min';
       if (attr.notes) {
         meta.textContent += ' • ' + attr.notes;
       }
@@ -238,7 +233,7 @@ function bindShareButton() {
   shareBtn.addEventListener('click', function () {
     var text = generatePlanText();
     window.utils.copyToClipboard(text).then(function () {
-      showToast(window.i18n.t('results.copied', state.language));
+      showToast('Copied!');
     });
   });
 }

@@ -23,7 +23,6 @@ public static class SessionEndpoints
             {
                 Destination = req.Destination,
                 DurationDays = req.DurationDays,
-                Language = req.Language,
                 JoinCode = joinCode,
                 Status = "Created"
             };
@@ -161,7 +160,7 @@ public static class SessionEndpoints
             var mockItinerary = new Itinerary
             {
                 SessionId = id,
-                PlanJson = "{ \"message\": \"To jest mockowy wygenerowany plan. Integracja z LLM w drodze!\" }"
+                PlanJson = "{ \"message\": \"This is a placeholder itinerary. Planner integration is in progress.\" }"
             };
 
             db.Itineraries.Add(mockItinerary);
@@ -188,6 +187,6 @@ public static class SessionEndpoints
     }
 }
 
-public record CreateSessionRequest(string Destination, int DurationDays, string Language, string OrganizerNickname);
+public record CreateSessionRequest(string Destination, int DurationDays, string OrganizerNickname);
 public record JoinSessionRequest(string Nickname);
 public record VoteRequest(int ParticipantId, int AttractionId, bool IsPositive);

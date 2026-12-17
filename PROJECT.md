@@ -84,7 +84,7 @@ Projekt zawiera dwóch agentów zaimplementowanych jako serwisy C# (`Services/`)
 
 2. LLM (gpt-oss_120b)
    └─ prompt: "masz te POI — wybierz top 20 najciekawszych dla turystów,
-               dodaj przekonujący 2-zdaniowy opis w języku PL/EN,
+               dodaj krótki, dwuzdaniowy opis po angielsku,
                przypisz kategorię (museum, monument, park, restaurant...)"
    └─ wynik: JSON array z wzbogaconymi atrakcjami
 
