@@ -4,6 +4,51 @@
 
 ---
 
+## Plan na teraz
+
+AlignRoute pomaga grupie wybrać atrakcje i ułożyć wycieczkę dzień po dniu. Dziś aplikacja zbiera głosy, ekran wyników pokazuje głosy bieżącego użytkownika, a przycisk generowania planu zwraca stały komunikat. Docelowo Explorer dostarczy atrakcje ze współrzędnymi i szacowanym czasem wizyty, a Planista wywoła solver, który ułoży plan z głosów grupy, uwzględniając czas wizyt i przejść.
+
+Pracujemy w `AlignRoute_dev`, każdy na swojej gałęzi. Do jutrzejszego pokazu zostajemy na `.NET 9`. Każdy udostępnia link do swojej gałęzi i krótki opis uruchomienia. W tym podziale krok M0 z harmonogramu integracji przypada na początek etapu 2.
+
+### Etap 1 — do piątku 18.12.2026, przed świętami
+
+**Na jutro pokazujemy dwie rzeczy.** W aplikacji dwie osoby głosują w jednej sesji i na ekranie wyników widać wspólne `1 Tak · 1 Nie`. Osobno uruchamiamy prototyp, który z przykładowych głosów i czasów wizyt wybiera atrakcje mieszczące się w jednym dniu.
+
+| Osoba | Zadanie do jutra | Co można pokazać |
+|---|---|---|
+| **1 — API i frontend** | Naprawić zapis `Vote.SessionId`, dodać `GET /api/sessions/{id}/votes-summary` i wyświetlić liczniki `Tak/Nie` w `results.js`. | Dwa głosy oddane z dwóch kart przeglądarki dają wynik widoczny dla całej grupy. |
+| **2 — MCP i solver** | Napisać mały solver C# dla jednego dnia. Z kilku atrakcji z głosami i czasami wizyt wybiera zestaw w zadanym limicie minut. Najpierw porównuje, ilu uczestników dostanie przynajmniej jedno swoje „Tak”, potem punkty grupy. | Uruchomienie na kilku atrakcjach pokazuje listę wybranych miejsc i łączny czas. |
+| **3 — RAG i Explorer** | Przygotować kilka krótkich wpisów o atrakcjach w Rzymie i prostą funkcję C# wyszukującą je po nazwie. Każdy wpis ma link do źródła. Czas wizyty wpisujemy, jeśli wynika ze źródła. | Zapytanie o atrakcję zwraca fragment i źródło. Dla nieznanej atrakcji funkcja zwraca brak wyniku. |
+| **4 — Planista i ewaluacja** | Napisać pierwszą automatyczną ocenę wykonalności planu na dwóch własnych przykładach JSON w formacie `plan` z `results.js`. Sprawdzić budżet dnia na podstawie czasów wizyt i przejść. | Poprawny plan przechodzi, a przekroczenie limitu daje wynik `FAIL` z liczbą minut przekroczenia. |
+
+### Etap 2 — po świętach, pierwszy plan od głosowania do ekranu wyników
+
+Na początku Osoba 1 wystawia jeden PR ze wspólnymi DTO i interfejsami z M0. Ustalenia robimy w komentarzach do PR-a. Potem każdy rozwija swoją docelową implementację na własnej gałęzi.
+
+Osoba 1 może użyć mocków do sprawdzenia nowych widoków, zanim odpowiednie moduły będą gotowe. Na przykład tymczasowa odpowiedź Planisty z przykładowym planem pozwala sprawdzić, czy ekran poprawnie pokazuje kolejne dni i czasy wizyt. Dotychczasowy ekran odkrywania atrakcji dalej korzysta z prawdziwego połączenia z PSNC. Pod koniec etapu podpinamy docelowego Explorera i Planistę i sprawdzamy cały przepływ od odkrywania atrakcji przez głosowanie po gotowy plan.
+
+| Osoba | Zadanie |
+|---|---|
+| **1 — API i frontend** | Podpiąć Explorer i Planistę do istniejących endpointów, zapisywać i odczytywać aktualny plan oraz pokazać czasy wizyt na kartach i plan według dni w wynikach. |
+| **2 — MCP i solver** | Uruchomić `search_pois` w MCP i dostarczyć macierz czasów przejść z awaryjnym oszacowaniem. Rozwinąć solver do kilku dni i sprawdzać wykonalność planu. |
+| **3 — RAG i Explorer** | Dodać embeddingi i wyszukiwanie z cytowaniem dla Rzymu. Wyposażyć Explorera w dane o miejscach z MCP i wyszukiwanie wiedzy o atrakcjach. Przy braku źródła oznaczać czas jako szacunek. |
+| **4 — Planista i ewaluacja** | Uruchomić `IChatClient` i faktyczny Tool Calling. Planista przekazuje głosy i czasy do solvera, uruchamia walidację i zwraca plan w formacie obsługiwanym przez frontend. |
+
+**Gotowe**, gdy dwie osoby w jednej sesji mogą zagłosować i dostać ten sam plan na kilka dni, wygenerowany z ich głosów.
+
+### Etap 3 — po świętach, przypadki brzegowe i przygotowanie demo
+
+| Osoba | Zadanie |
+|---|---|
+| **1 — API i frontend** | Pokazać listę rezerwową i powody wyboru. Dodać w UI zamianę atrakcji oraz podgląd i zatwierdzenie korekty. Sprawdzić synchronizację w dwóch kartach przez Caddy. |
+| **2 — MCP i solver** | Obsłużyć remisy, legalne zamiany i wolne bloki. Dodać pobliskie propozycje oraz pogodę z MCP. Sprawdzić ochronę jedynego „Tak” i przestrzeganie limitu dnia. |
+| **3 — RAG i Explorer** | Dopracować skill `attraction-discovery`, sprawdzić trafność wyszukiwania dla drugiego miasta i zachowanie przy braku danych. Zweryfikować, czy odpowiedzi wskazują właściwe źródła. |
+| **4 — Planista i ewaluacja** | Dodać skille Planisty, propozycję korekty do zatwierdzenia i ślad wywołań narzędzi. Rozszerzyć ewaluację o remisy, awarie i korekty. Porównać PSNC i Ollamę na tych samych scenariuszach. |
+
+**Gotowe**, gdy na próbie demo umiemy pokazać zwykły plan, uzasadniony wybór przy remisie i zatwierdzoną korektę. Każda osoba dopisuje do dokumentacji sposób uruchomienia i pokazania swojego modułu.
+
+---
+
 ## 1. Diagnoza aktualnego stanu kodu i krytyczna ocena propozycji ChatGPT
 
 ### Co już działa w repozytorium (`main`)
