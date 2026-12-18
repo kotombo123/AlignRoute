@@ -1,6 +1,6 @@
-// app.js — Main application: routing, state, and screen orchestration
+// app.js -- Main application: routing, state, and screen orchestration
 
-// ── State ─────────────────────────────────────────────────────────
+// -- State --
 
 var state = {
   currentScreen: 'landing',
@@ -8,7 +8,7 @@ var state = {
   participantId: null,
   joinCode: null,
   isOrganizer: false,
-  language: 'pl',
+  language: 'en',
   nickname: '',
   destination: '',
   durationDays: 3,
@@ -20,13 +20,15 @@ var state = {
   excludedCategories: [],
 };
 
-// Immutable state updater — returns new state object
+var isLoadingAttractions = false;
+
+// Immutable state updater -- returns new state object
 function updateState(patch) {
   state = Object.assign({}, state, patch);
   return state;
 }
 
-// ── Mock Data (used when backend is unreachable) ──────────────────
+// -- Mock Data (used when backend is unreachable) --
 
 var MOCK_ATTRACTIONS = [
   {
@@ -91,14 +93,14 @@ var MOCK_ITINERARY = {
     {
       dayNumber: 3,
       attractions: [
-        { id: '5', name: 'Wieliczka Salt Mine', time: '09:00', duration: 180, lat: 49.9833, lon: 20.0553, notes: 'Underground tour — wear warm clothes' },
+        { id: '5', name: 'Wieliczka Salt Mine', time: '09:00', duration: 180, lat: 49.9833, lon: 20.0553, notes: 'Underground tour - wear warm clothes' },
         { id: '7', name: 'Planty Park', time: '15:00', duration: 60, lat: 50.0600, lon: 19.9350, notes: 'Relaxing walk around Old Town' },
       ],
     },
   ],
 };
 
-// ── Initialization ────────────────────────────────────────────────
+// -- Initialization --
 
 document.addEventListener('DOMContentLoaded', function () {
   initLanguage();
@@ -111,26 +113,20 @@ document.addEventListener('DOMContentLoaded', function () {
   renderLanding();
 });
 
-// ── Language ──────────────────────────────────────────────────────
+// -- Language --
 
 function initLanguage() {
-  var saved = localStorage.getItem('alignroute_lang');
-  if (saved === 'en' || saved === 'pl') {
-    updateState({ language: saved });
-  }
-  window.i18n.applyTranslations(state.language);
+  updateState({ language: 'en' });
+  localStorage.setItem('alignroute_lang', 'en');
+  window.i18n.applyTranslations('en');
   updateLanguageToggle();
 }
 
 function toggleLanguage() {
-  var newLang = state.language === 'pl' ? 'en' : 'pl';
-  updateState({ language: newLang });
-  localStorage.setItem('alignroute_lang', newLang);
-  window.i18n.applyTranslations(newLang);
+  updateState({ language: 'en' });
+  localStorage.setItem('alignroute_lang', 'en');
+  window.i18n.applyTranslations('en');
   updateLanguageToggle();
-  // Re-render dynamic content
-  if (state.currentScreen === 'lobby') renderLobbyParticipants();
-  if (state.currentScreen === 'voting') updateVotingProgress();
 }
 
 function updateLanguageToggle() {
@@ -140,7 +136,7 @@ function updateLanguageToggle() {
   }
 }
 
-// ── Navigation ────────────────────────────────────────────────────
+// -- Navigation --
 
 function bindNavigation() {
   var logo = document.getElementById('nav-logo');
@@ -174,29 +170,29 @@ function checkUrlForJoinCode() {
   }
 }
 
-// ── Landing Page ──────────────────────────────────────────────────
+// -- Landing Page --
 
 function renderLanding() {
   var ctaBtn = document.getElementById('cta-plan');
   if (ctaBtn) {
-    ctaBtn.addEventListener('click', function () {
+    ctaBtn.onclick = function () {
       navigateTo('create');
-    });
+    };
   }
 
   var ctaStart = document.getElementById('cta-start');
   if (ctaStart) {
-    ctaStart.addEventListener('click', function (e) {
+    ctaStart.onclick = function (e) {
       e.preventDefault();
       navigateTo('create');
-    });
+    };
   }
 
   var footerCta = document.getElementById('footer-cta');
   if (footerCta) {
-    footerCta.addEventListener('click', function () {
+    footerCta.onclick = function () {
       navigateTo('create');
-    });
+    };
   }
 
   bindHeroJoinCode();
@@ -226,7 +222,7 @@ function bindHeroJoinCode() {
   });
 }
 
-// ── Demo Swipe Card ──────────────────────────────────────────────
+// -- Demo Swipe Card --
 
 function initDemoCard() {
   var demoCard = document.getElementById('demo-card');
@@ -270,7 +266,7 @@ function resetDemoCard() {
   if (demoResult) demoResult.style.display = 'none';
 }
 
-// ── Section Entrance Observer ────────────────────────────────────
+// -- Section Entrance Observer --
 
 function initEntranceObserver() {
   var targets = document.querySelectorAll('.entrance');
@@ -291,7 +287,7 @@ function initEntranceObserver() {
   targets.forEach(function (el) { observer.observe(el); });
 }
 
-// ── Create Session ────────────────────────────────────────────────
+// -- Create Session --
 
 function bindCreateForm() {
   var form = document.getElementById('create-form');
@@ -362,7 +358,7 @@ function handleCreateSession() {
     });
 }
 
-// ── Join Session ──────────────────────────────────────────────────
+// -- Join Session --
 
 function bindJoinForm() {
   var form = document.getElementById('join-form');
@@ -377,7 +373,6 @@ function bindJoinForm() {
 function showJoinScreen(joinCode) {
   navigateTo('join');
 
-  var infoEl = document.getElementById('join-info');
   var formEl = document.getElementById('join-form-fields');
   var loadingEl = document.getElementById('join-loading');
   var errorEl = document.getElementById('join-error');
@@ -403,7 +398,13 @@ function showJoinScreen(joinCode) {
 
       if (destEl) destEl.textContent = data.destination;
       if (durEl) durEl.textContent = data.durationDays + ' ' + window.i18n.t('join.days', state.language);
-      if (orgEl) orgEl.textContent = data.organizerName || '';
+
+      var organizerName = data.organizerName || '';
+      if (!organizerName && Array.isArray(data.participants)) {
+        var org = data.participants.find(function (p) { return p.isOrganizer; });
+        if (org) organizerName = org.nickname || '';
+      }
+      if (orgEl) orgEl.textContent = organizerName;
     })
     .catch(function (err) {
       if (loadingEl) loadingEl.style.display = 'none';
@@ -422,13 +423,26 @@ function handleJoinSession() {
   window.api.joinSession(state.joinCode, nickname)
     .then(function (data) {
       var session = data.session || {};
+      var sessionId = session.id || data.sessionId;
+      var participants = session.participants || data.participants || [];
       updateState({
-        sessionId: session.id || data.sessionId,
+        sessionId: sessionId,
         participantId: data.participantId,
         isOrganizer: false,
         nickname: nickname,
-        participants: session.participants || data.participants || [],
+        participants: participants,
       });
+      if (participants.length === 0 && sessionId) {
+        window.api.getSessionStatus(sessionId)
+          .then(function (statusData) {
+            if (state.sessionId !== sessionId) return;
+            if (statusData && Array.isArray(statusData.participants)) {
+              updateState({ participants: statusData.participants });
+              renderLobbyParticipants();
+            }
+          })
+          .catch(function () {});
+      }
       connectSignalR();
       showLobby();
     })
@@ -438,7 +452,7 @@ function handleJoinSession() {
     });
 }
 
-// ── SignalR ───────────────────────────────────────────────────────
+// -- SignalR --
 
 function connectSignalR() {
   window.hub.on('ParticipantJoined', function (data) {
@@ -455,31 +469,36 @@ function connectSignalR() {
     }
   });
 
-  window.hub.on('VoteUpdate', function (data) {
+  window.hub.on('VoteUpdate', function () {
     if (state.currentScreen === 'voting') {
       updateVotingSidebar();
     }
+    if (state.currentScreen === 'results' && typeof refreshGroupVotesSummary === 'function') {
+      refreshGroupVotesSummary();
+    }
   });
 
-  window.hub.on('ParticipantFinished', function (data) {
+  window.hub.on('ParticipantFinished', function () {
     if (state.currentScreen === 'voting') {
       updateVotingSidebar();
     }
   });
 
   window.hub.on('ExplorationComplete', function () {
-    loadAttractions();
+    if (state.currentScreen === 'lobby') {
+      loadAttractions();
+    }
   });
 
   window.hub.on('PlanGenerated', function () {
-    showResults();
+    if (state.currentScreen !== 'results') {
+      showResults();
+    }
   });
 
   window.hub.on('ConnectionState', function (data) {
     if (data.state === 'reconnecting') {
-      showToast(state.language === 'pl'
-        ? 'Utracono połączenie — próba ponownego połączenia...'
-        : 'Connection lost — reconnecting...');
+      showToast('Connection lost - reconnecting...');
     } else if (data.state === 'disconnected') {
       showToast(window.i18n.t('error.network', state.language));
     }
@@ -488,7 +507,7 @@ function connectSignalR() {
   window.hub.connect(state.sessionId);
 }
 
-// ── Lobby ─────────────────────────────────────────────────────────
+// -- Lobby --
 
 function showLobby() {
   navigateTo('lobby');
@@ -504,20 +523,22 @@ function showLobby() {
 
   var copyBtn = document.getElementById('lobby-copy-btn');
   if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
+    copyBtn.onclick = function () {
       window.utils.copyToClipboard(state.joinCode).then(function () {
         showToast(window.i18n.t('lobby.copied', state.language));
       });
-    });
+    };
   }
 
   var startBtn = document.getElementById('lobby-start-btn');
   var waitingEl = document.getElementById('lobby-waiting-msg');
 
   if (state.isOrganizer) {
-    if (startBtn) startBtn.style.display = 'inline-flex';
+    if (startBtn) {
+      startBtn.style.display = 'inline-flex';
+      startBtn.onclick = handleStartExploration;
+    }
     if (waitingEl) waitingEl.style.display = 'none';
-    startBtn.addEventListener('click', handleStartExploration);
   } else {
     if (startBtn) startBtn.style.display = 'none';
     if (waitingEl) waitingEl.style.display = 'block';
@@ -578,7 +599,9 @@ function handleStartExploration() {
 
   window.api.startExploration(state.sessionId)
     .then(function () {
-      loadAttractions();
+      if (state.currentScreen === 'lobby') {
+        loadAttractions();
+      }
     })
     .catch(function (err) {
       var msg = (err && err.userMessage) || window.i18n.t('error.network', state.language);
@@ -596,6 +619,9 @@ function handleStartExploration() {
 }
 
 function loadAttractions() {
+  if (isLoadingAttractions) return;
+  isLoadingAttractions = true;
+
   window.api.getAttractions(state.sessionId)
     .then(function (data) {
       var raw = data.attractions || data || [];
@@ -613,13 +639,16 @@ function loadAttractions() {
       showToast(msg);
       updateState({ attractions: MOCK_ATTRACTIONS });
       showVoting();
+    })
+    .finally(function () {
+      isLoadingAttractions = false;
     });
 }
 
 // Voting and Results logic are in voting.js and results.js respectively.
 // They are loaded before app.js and share the global state/functions above.
 
-// ── Toast ─────────────────────────────────────────────────────────
+// -- Toast --
 
 function showToast(message) {
   var toast = document.getElementById('toast');

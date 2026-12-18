@@ -1,140 +1,7 @@
-// i18n.js — Bilingual translation system (PL/EN)
+// i18n.js -- English translation system
 // Uses data-i18n attributes on HTML elements for automatic text swapping.
 
 var translations = Object.freeze({
-  pl: Object.freeze({
-    // Hero
-    'hero.headline': 'Jedna trasa dla całej grupy',
-    'hero.sentence': 'Wybierz destynację, przesuń karty, a AI ułoży plan dnia po dniu.',
-    'hero.cta': 'Zaplanuj wyjazd',
-    'hero.link.how': 'Jak to działa',
-    'hero.link.features': 'Funkcje',
-    'hero.link.team': 'Zespół',
-    'hero.join.placeholder': 'Wpisz kod grupy',
-    'hero.join.btn': 'Dołącz',
-    'hero.join.empty': 'Wpisz kod grupy.',
-
-    // Demo card
-    'demo.desc': 'Legendarna rzeźba smoka ziejącego ogniem u stóp Wawelu.',
-    'demo.hint': 'przesuń kartę w lewo lub prawo',
-    'demo.added': 'Dodano do trasy!',
-    'demo.removed': 'Pominięto',
-
-    // How it works
-    'howit.heading': 'Twoja podróż, wydrukowana',
-    'howit.paragraph': 'Od pomysłu do gotowego planu w kilka minut. Wybierz kierunek, a reszta dzieje się sama.',
-    'howit.arrival': 'Przyjazd',
-    'howit.choose': 'Wybierz cel podróży',
-    'howit.explore': 'AI przeszukuje okolicę',
-    'howit.midday': 'Południe',
-    'howit.swipe': 'Grupa przesuwa karty',
-    'howit.tally': 'Głosy zliczone',
-    'howit.departure': 'Wyjazd',
-    'howit.build': 'AI buduje trasę',
-    'howit.instant': 'natychmiast',
-    'howit.final': 'Jedna trasa, uzgodniona',
-
-    // Features
-    'features.heading': 'Co robi AlignRoute',
-    'features.ai.name': 'AI Explorer',
-    'features.ai.desc': 'AI odnajduje to, co warte zobaczenia',
-    'features.voting.name': 'Głosowanie grupy',
-    'features.voting.desc': 'Jedno przesunięcie na znajomego',
-    'features.route.name': 'Inteligentna trasa',
-    'features.route.desc': 'Zoptymalizowane dni pod względem odległości',
-
-    // Team letter
-    'letter.heading': 'Od zespołu',
-    'letter.p1': 'AlignRoute powstał po wycieczce do Barcelony, która prawie się nie udała. Pięć osób, pięć różnych pomysłów na każdy dzień. Połowa grupy chciała na plażę, reszta do muzeum.',
-    'letter.p2': 'Spędziliśmy więcej czasu na kłóceniu się niż na zwiedzaniu. Po powrocie pomyśleliśmy — musi być lepszy sposób.',
-    'letter.p3': 'Zaczęliśmy od prostego pytania: co jeśli każdy może zagłosować na atrakcje, które go interesują, a algorytm ułoży z tego sensowną trasę?',
-    'letter.p4': 'Tak powstał AlignRoute. Aplikacja, która zamienia chaos grupowego planowania w jeden, uzgodniony plan podróży.',
-    'letter.p5': 'Mamy nadzieję, że Wasze wyjazdy będą łatwiejsze niż nasz pierwszy.',
-    'letter.sign': '— Zespół AlignRoute',
-
-    // CTA
-    'cta.text': 'Zaplanuj następną podróż razem',
-    'cta.link': 'Zacznij teraz',
-
-    // Footer
-    'footer.statement': 'AlignRoute łączy podróżników w jedną trasę',
-    'footer.project': 'Projekt akademicki · 2026',
-    'footer.trip': 'Zaplanuj wyjazd',
-
-    // SPA screens — Create
-    'create.title': 'Nowa sesja',
-    'create.destination': 'Cel podróży',
-    'create.destination.placeholder': 'np. Kraków, Barcelona...',
-    'create.duration': 'Czas trwania',
-    'create.duration.days': 'dni',
-    'create.duration.day': 'dzień',
-    'create.nickname': 'Twój pseudonim',
-    'create.nickname.placeholder': 'np. Jan',
-    'create.language': 'Język',
-    'create.submit': 'Utwórz sesję',
-    'create.back': 'Powrót',
-
-    // SPA screens — Join
-    'join.title': 'Dołącz do sesji',
-    'join.destination': 'Cel podróży',
-    'join.duration': 'Czas trwania',
-    'join.organizer': 'Organizator',
-    'join.nickname': 'Twój pseudonim',
-    'join.nickname.placeholder': 'np. Jan',
-    'join.submit': 'Dołącz',
-    'join.loading': 'Ładowanie sesji...',
-    'join.error': 'Nie znaleziono sesji.',
-    'join.days': 'dni',
-
-    // SPA screens — Lobby
-    'lobby.title': 'Poczekalnia',
-    'lobby.code': 'Kod sesji',
-    'lobby.copy': 'Kopiuj',
-    'lobby.copied': 'Skopiowano!',
-    'lobby.share': 'Udostępnij link',
-    'lobby.participants': 'Uczestnicy',
-    'lobby.start': 'Rozpocznij eksplorację',
-    'lobby.waiting': 'Czekamy na organizatora...',
-    'lobby.you': '(Ty)',
-
-    // SPA screens — Voting
-    'voting.title': 'Głosowanie',
-    'voting.progress': '{current}/{total} kart',
-    'voting.exclude': 'Wyklucz kategorie',
-    'voting.participants': 'Uczestnicy',
-    'voting.done': 'Zakończyłem głosowanie',
-    'voting.end': 'Zakończ głosowanie',
-    'voting.cards.of': 'z',
-    'voting.no.cards': 'Brak kart do głosowania',
-    'voting.waiting': 'Czekamy na wyniki...',
-    'voting.voted': 'zagłosował',
-
-    // SPA screens — Results
-    'results.title': 'Wyniki i plan podróży',
-    'results.summary': 'Podsumowanie głosowania',
-    'results.yes': 'Tak',
-    'results.no': 'Nie',
-    'results.itinerary': 'Plan dnia po dniu',
-    'results.day': 'Dzień',
-    'results.map': 'Mapa',
-    'results.share': 'Udostępnij plan',
-    'results.copy': 'Kopiuj plan jako tekst',
-    'results.copied': 'Skopiowano!',
-    'results.generating': 'Generowanie planu...',
-    'results.duration': 'Czas',
-    'results.minutes': 'min',
-
-    // Navigation
-    'nav.language': 'EN',
-    'nav.home': 'Strona główna',
-    'nav.new': 'Nowa sesja',
-
-    // Errors
-    'error.generic': 'Wystąpił błąd. Spróbuj ponownie.',
-    'error.network': 'Błąd połączenia z serwerem.',
-    'error.session.not.found': 'Sesja nie została znaleziona.',
-  }),
-
   en: Object.freeze({
     // Hero
     'hero.headline': 'One route for the whole group',
@@ -170,19 +37,20 @@ var translations = Object.freeze({
     // Features
     'features.heading': 'What AlignRoute does',
     'features.ai.name': 'AI Explorer',
-    'features.ai.desc': 'AI finds what\'s worth seeing',
+    'features.ai.desc': 'AI finds what is worth seeing',
     'features.voting.name': 'Group Voting',
     'features.voting.desc': 'One swipe per friend',
     'features.route.name': 'Smart Route',
     'features.route.desc': 'Distance-optimized days',
 
     // Team letter
-    'letter.p1': 'AlignRoute started after a trip to Barcelona that almost didn\'t happen. Five people, five different ideas for every day. Half the group wanted the beach, the rest wanted museums.',
-    'letter.p2': 'We spent more time arguing than sightseeing. When we got back, we thought — there has to be a better way.',
+    'letter.heading': 'From the team',
+    'letter.p1': 'AlignRoute started after a trip to Barcelona that almost did not happen. Five people, five different ideas for every day. Half the group wanted the beach, the rest wanted museums.',
+    'letter.p2': 'We spent more time arguing than sightseeing. When we got back, we thought - there has to be a better way.',
     'letter.p3': 'We started with a simple question: what if everyone could vote on the attractions they care about, and an algorithm would build a sensible route from those votes?',
-    'letter.p4': 'That\'s how AlignRoute was born. An app that turns the chaos of group planning into one aligned travel plan.',
+    'letter.p4': 'That is how AlignRoute was born. An app that turns the chaos of group planning into one aligned travel plan.',
     'letter.p5': 'We hope your trips go smoother than our first one.',
-    'letter.sign': '— The AlignRoute Team',
+    'letter.sign': '- The AlignRoute Team',
 
     // CTA
     'cta.text': 'Plan your next trip together',
@@ -190,10 +58,10 @@ var translations = Object.freeze({
 
     // Footer
     'footer.statement': 'AlignRoute connects travelers into one route',
-    'footer.project': 'Academic project · 2026',
+    'footer.project': 'Academic project - 2026',
     'footer.trip': 'Plan a trip',
 
-    // SPA screens — Create
+    // SPA screens - Create
     'create.title': 'New Session',
     'create.destination': 'Destination',
     'create.destination.placeholder': 'e.g. Krakow, Barcelona...',
@@ -206,7 +74,7 @@ var translations = Object.freeze({
     'create.submit': 'Create session',
     'create.back': 'Back',
 
-    // SPA screens — Join
+    // SPA screens - Join
     'join.title': 'Join Session',
     'join.destination': 'Destination',
     'join.duration': 'Duration',
@@ -218,7 +86,7 @@ var translations = Object.freeze({
     'join.error': 'Session not found.',
     'join.days': 'days',
 
-    // SPA screens — Lobby
+    // SPA screens - Lobby
     'lobby.title': 'Waiting Room',
     'lobby.code': 'Session code',
     'lobby.copy': 'Copy',
@@ -229,7 +97,7 @@ var translations = Object.freeze({
     'lobby.waiting': 'Waiting for organizer...',
     'lobby.you': '(You)',
 
-    // SPA screens — Voting
+    // SPA screens - Voting
     'voting.title': 'Voting',
     'voting.progress': '{current}/{total} cards',
     'voting.exclude': 'Exclude categories',
@@ -241,7 +109,7 @@ var translations = Object.freeze({
     'voting.waiting': 'Waiting for results...',
     'voting.voted': 'voted',
 
-    // SPA screens — Results
+    // SPA screens - Results
     'results.title': 'Results & Itinerary',
     'results.summary': 'Voting Summary',
     'results.yes': 'Yes',
@@ -257,7 +125,7 @@ var translations = Object.freeze({
     'results.minutes': 'min',
 
     // Navigation
-    'nav.language': 'PL',
+    'nav.language': 'EN',
     'nav.home': 'Home',
     'nav.new': 'New session',
 
@@ -271,13 +139,13 @@ var translations = Object.freeze({
 /**
  * Get a translated string by key, with optional parameter replacement.
  * @param {string} key - The translation key
- * @param {string} lang - Language code ('pl' or 'en')
+ * @param {string} lang - Language code
  * @param {Object} [params] - Key-value pairs for placeholder replacement
  * @returns {string} The translated string
  */
 function t(key, lang, params) {
-  var langDict = translations[lang] || translations.pl;
-  var text = langDict[key] || translations.pl[key] || key;
+  var langDict = translations[lang] || translations.en;
+  var text = langDict[key] || translations.en[key] || key;
 
   if (params) {
     Object.keys(params).forEach(function (paramKey) {
@@ -290,7 +158,7 @@ function t(key, lang, params) {
 
 /**
  * Apply translations to all elements with data-i18n attributes.
- * @param {string} lang - Language code ('pl' or 'en')
+ * @param {string} lang - Language code
  */
 function applyTranslations(lang) {
   var elements = document.querySelectorAll('[data-i18n]');
@@ -311,7 +179,7 @@ function applyTranslations(lang) {
     el.setAttribute('aria-label', t(key, lang));
   });
 
-  document.documentElement.lang = lang;
+  document.documentElement.lang = 'en';
 }
 
 // Exports for use in app.js

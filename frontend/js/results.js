@@ -1,4 +1,23 @@
-// results.js — Results/itinerary screen: summary, timeline, map, sharing
+// results.js -- Results/itinerary screen: summary, timeline, map, sharing
+
+var votesSummaryState = {
+  sessionId: null,
+  data: null,
+};
+
+/**
+ * Resolve English UI text from i18n with a safe ASCII fallback.
+ * @param {string} key
+ * @param {string} fallback
+ * @returns {string}
+ */
+function trEn(key, fallback) {
+  if (window.i18n && typeof window.i18n.t === 'function') {
+    var val = window.i18n.t(key, 'en');
+    if (val && val !== key) return val;
+  }
+  return fallback;
+}
 
 /**
  * Convert backend itinerary format to the internal format used by renderTimeline/renderResultsMap.
@@ -17,10 +36,10 @@ function normalizeItinerary(data) {
       var parsed = JSON.parse(cleanString);
       rawDays = parsed.plan || [];
     } catch (err) {
-      console.error("Nie udało się odczytać wygenerowanego planu:", err);
+      console.error('Failed to parse generated plan:', err);
     }
   }
-  
+
   var coordMap = {};
   state.attractions.forEach(function (a) {
     coordMap[String(a.id)] = { lat: a.lat || 0, lon: a.lon || 0 };
@@ -49,10 +68,50 @@ function normalizeItinerary(data) {
 }
 
 /**
- * Navigate to results screen and load itinerary data.
+ * Load aggregated group votes from the backend and re-render the summary grid.
+ * @returns {Promise<Object|null>}
+ */
+function loadVotesSummary() {
+  var requestedSessionId = state.sessionId;
+  if (!requestedSessionId || !window.api || typeof window.api.getVotesSummary !== 'function') {
+    return Promise.resolve(null);
+  }
+
+  return window.api.getVotesSummary(requestedSessionId)
+    .then(function (summary) {
+      if (state.sessionId !== requestedSessionId) return null;
+      votesSummaryState.sessionId = requestedSessionId;
+      votesSummaryState.data = summary;
+      renderVoteSummary();
+      return summary;
+    })
+    .catch(function (err) {
+      console.error('Failed to load group votes summary:', err);
+      return null;
+    });
+}
+
+/**
+ * Public helper to refresh group votes when a SignalR VoteUpdate arrives.
+ */
+function refreshGroupVotesSummary() {
+  if (!document.getElementById('results-vote-grid')) return;
+  loadVotesSummary();
+}
+
+/**
+ * Navigate to results screen and load itinerary + group votes summary.
  */
 function showResults() {
   navigateTo('results');
+
+  if (votesSummaryState.sessionId !== state.sessionId) {
+    votesSummaryState.sessionId = state.sessionId;
+    votesSummaryState.data = null;
+  }
+
+  renderVoteSummary();
+  loadVotesSummary();
 
   window.api.getItinerary(state.sessionId)
     .then(function (data) {
@@ -76,7 +135,8 @@ function renderResults() {
 }
 
 /**
- * Render the vote summary grid showing each attraction's vote.
+ * Render the vote summary grid showing aggregated group Yes / No counts.
+ * Falls back to local state.votes until the backend summary loads.
  */
 function renderVoteSummary() {
   var grid = document.getElementById('results-vote-grid');
@@ -84,6 +144,59 @@ function renderVoteSummary() {
 
   grid.innerHTML = '';
 
+  var hasGroupSummary =
+    votesSummaryState.sessionId === state.sessionId &&
+    votesSummaryState.data &&
+    Array.isArray(votesSummaryState.data.attractions);
+
+  if (hasGroupSummary) {
+    var items = votesSummaryState.data.attractions;
+
+    if (items.length === 0) {
+      var emptyCard = document.createElement('div');
+      emptyCard.className = 'vote-result-card';
+      emptyCard.textContent = 'No attractions in this session yet.';
+      grid.appendChild(emptyCard);
+      return;
+    }
+
+    items.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'vote-result-card';
+      card.setAttribute('data-attraction-id', String(item.attractionId));
+
+      var info = document.createElement('div');
+      var nameEl = document.createElement('div');
+      nameEl.style.fontWeight = '600';
+      nameEl.style.marginBottom = '4px';
+      nameEl.textContent = item.name || 'Unnamed attraction';
+
+      var votesEl = document.createElement('div');
+      votesEl.className = 'vote-result-card__votes';
+
+      var yesSpan = document.createElement('span');
+      yesSpan.className = 'vote-result-card__yes';
+      yesSpan.textContent = item.yesCount + ' Yes';
+
+      var sep = document.createTextNode(' \u00B7 ');
+
+      var noSpan = document.createElement('span');
+      noSpan.className = 'vote-result-card__no';
+      noSpan.textContent = item.noCount + ' No';
+
+      votesEl.appendChild(yesSpan);
+      votesEl.appendChild(sep);
+      votesEl.appendChild(noSpan);
+
+      info.appendChild(nameEl);
+      info.appendChild(votesEl);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+    return;
+  }
+
+  // Fallback: local votes while group summary is loading or unavailable
   state.attractions.forEach(function (a) {
     var voted = state.votes[a.id];
     var card = document.createElement('div');
@@ -99,15 +212,20 @@ function renderVoteSummary() {
     votesEl.className = 'vote-result-card__votes';
 
     if (voted === true) {
-      votesEl.innerHTML =
-        '<span class="vote-result-card__yes">' +
-        window.i18n.t('results.yes', state.language) + '</span>';
+      var yesOnly = document.createElement('span');
+      yesOnly.className = 'vote-result-card__yes';
+      yesOnly.textContent = 'Yes';
+      votesEl.appendChild(yesOnly);
     } else if (voted === false) {
-      votesEl.innerHTML =
-        '<span class="vote-result-card__no">' +
-        window.i18n.t('results.no', state.language) + '</span>';
+      var noOnly = document.createElement('span');
+      noOnly.className = 'vote-result-card__no';
+      noOnly.textContent = 'No';
+      votesEl.appendChild(noOnly);
     } else {
-      votesEl.innerHTML = '<span style="color:var(--muted)">—</span>';
+      var noneSpan = document.createElement('span');
+      noneSpan.style.color = 'var(--muted)';
+      noneSpan.textContent = '-';
+      votesEl.appendChild(noneSpan);
     }
 
     info.appendChild(nameEl);
@@ -141,7 +259,7 @@ function renderTimeline() {
 
     var label = document.createElement('div');
     label.className = 'timeline__day-label';
-    label.textContent = window.i18n.t('results.day', state.language) + ' ' + day.dayNumber;
+    label.textContent = trEn('results.day', 'Day') + ' ' + day.dayNumber;
 
     header.appendChild(badge);
     header.appendChild(label);
@@ -160,10 +278,10 @@ function renderTimeline() {
 
       var meta = document.createElement('div');
       meta.className = 'timeline__item-meta';
-      meta.textContent = attr.time + ' • ' + attr.duration +
-        ' ' + window.i18n.t('results.minutes', state.language);
+      meta.textContent = attr.time + ' \u2022 ' + attr.duration +
+        ' ' + trEn('results.minutes', 'min');
       if (attr.notes) {
-        meta.textContent += ' • ' + attr.notes;
+        meta.textContent += ' \u2022 ' + attr.notes;
       }
 
       item.appendChild(nameEl);
@@ -235,12 +353,12 @@ function bindShareButton() {
   var shareBtn = document.getElementById('results-share-btn');
   if (!shareBtn) return;
 
-  shareBtn.addEventListener('click', function () {
+  shareBtn.onclick = function () {
     var text = generatePlanText();
     window.utils.copyToClipboard(text).then(function () {
-      showToast(window.i18n.t('results.copied', state.language));
+      showToast(trEn('results.copied', 'Plan copied to clipboard!'));
     });
-  });
+  };
 }
 
 /**
@@ -250,13 +368,13 @@ function bindShareButton() {
 function generatePlanText() {
   if (!state.itinerary) return '';
 
-  var lines = ['AlignRoute — ' + state.destination, ''];
+  var lines = ['AlignRoute - ' + state.destination, ''];
 
   state.itinerary.days.forEach(function (day) {
     lines.push('--- Day ' + day.dayNumber + ' ---');
     day.attractions.forEach(function (attr) {
       var line = attr.time + ' | ' + attr.name + ' (' + attr.duration + ' min)';
-      if (attr.notes) line += ' — ' + attr.notes;
+      if (attr.notes) line += ' - ' + attr.notes;
       lines.push(line);
     });
     lines.push('');

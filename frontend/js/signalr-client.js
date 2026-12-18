@@ -1,6 +1,6 @@
-// signalr-client.js — SignalR hub connection management
+// signalr-client.js -- SignalR hub connection management
 // Connects to the session hub for real-time updates.
-// When served through Caddy, /hub is proxied to the .NET backend —
+// When served through Caddy, /hub is proxied to the .NET backend --
 // SignalR automatically upgrades the protocol to WebSocket.
 
 var HUB_URL = window.ALIGN_HUB_URL || '/hub';
@@ -55,12 +55,12 @@ function dispatch(event, data) {
 
 /**
  * Connect to the SignalR hub.
- * @param {string} sessionId - Session to join
+ * @param {string|number} sessionId - Session to join
  * @returns {Promise<void>}
  */
 function connect(sessionId) {
   if (typeof signalR === 'undefined') {
-    console.warn('[SignalR] Library not loaded — real-time features disabled.');
+    console.warn('[SignalR] Library not loaded -- real-time features disabled.');
     return Promise.resolve();
   }
 
@@ -91,8 +91,8 @@ function connect(sessionId) {
 
   connection.onreconnected(function () {
     dispatch('ConnectionState', { state: 'connected' });
-    if (sessionId) {
-      connection.invoke('JoinSessionGroup', sessionId).catch(function (err) {
+    if (sessionId != null) {
+      connection.invoke('JoinSessionGroup', String(sessionId)).catch(function (err) {
         console.error('[SignalR] Rejoin failed:', err);
       });
     }
@@ -105,8 +105,8 @@ function connect(sessionId) {
   return connection.start()
     .then(function () {
       dispatch('ConnectionState', { state: 'connected' });
-      if (sessionId) {
-        return connection.invoke('JoinSessionGroup', sessionId);
+      if (sessionId != null) {
+        return connection.invoke('JoinSessionGroup', String(sessionId));
       }
     })
     .catch(function (err) {

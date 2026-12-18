@@ -1,7 +1,7 @@
-// api.js — Backend API communication layer
+// api.js -- Backend API communication layer
 // All calls target the gateway at API_BASE.
 // When served through Caddy (localhost:8080 or prod domain), /api/* is proxied
-// to the .NET backend automatically — no hardcoded port needed.
+// to the .NET backend automatically -- no hardcoded port needed.
 
 var API_BASE = window.ALIGN_API_BASE || '/api';
 
@@ -31,7 +31,7 @@ function apiFetch(path, options) {
               message = parsed.detail;
             }
           } catch (_ignore) {
-            // body is not JSON — use the default message
+            // body is not JSON -- use the default message
           }
           var err = new Error(message);
           err.status = res.status;
@@ -48,7 +48,7 @@ function apiFetch(path, options) {
     })
     .catch(function (err) {
       if (err.status) {
-        // Already an API error with status — re-throw as-is
+        // Already an API error with status -- re-throw as-is
         throw err;
       }
       // Network error (no response received)
@@ -59,7 +59,7 @@ function apiFetch(path, options) {
     });
 }
 
-// ── Sessions ──────────────────────────────────────────────────────
+// -- Sessions --
 
 function createSession(destination, durationDays, nickname, language) {
   return apiFetch('/sessions', {
@@ -88,7 +88,7 @@ function getSessionStatus(sessionId) {
   return apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/status');
 }
 
-// ── Exploration ───────────────────────────────────────────────────
+// -- Exploration --
 
 function startExploration(sessionId) {
   return apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/explore', {
@@ -100,7 +100,7 @@ function getAttractions(sessionId) {
   return apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/attractions');
 }
 
-// ── Voting ────────────────────────────────────────────────────────
+// -- Voting --
 
 function getCards(sessionId, participantId) {
   return apiFetch(
@@ -118,6 +118,10 @@ function castVote(sessionId, participantId, attractionId, isPositive) {
       isPositive: isPositive,
     }),
   });
+}
+
+function getVotesSummary(sessionId) {
+  return apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/votes-summary');
 }
 
 function updateExclusions(sessionId, participantId, categories) {
@@ -143,7 +147,7 @@ function markDone(sessionId, participantId) {
   );
 }
 
-// ── Itinerary ─────────────────────────────────────────────────────
+// -- Itinerary --
 
 function generatePlan(sessionId) {
   return apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/generate-plan', {
@@ -165,6 +169,7 @@ window.api = Object.freeze({
   getAttractions: getAttractions,
   getCards: getCards,
   castVote: castVote,
+  getVotesSummary: getVotesSummary,
   updateExclusions: updateExclusions,
   markDone: markDone,
   generatePlan: generatePlan,
