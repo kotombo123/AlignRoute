@@ -6,20 +6,6 @@ var votesSummaryState = {
 };
 
 /**
- * Resolve English UI text from i18n with a safe ASCII fallback.
- * @param {string} key
- * @param {string} fallback
- * @returns {string}
- */
-function trEn(key, fallback) {
-  if (window.i18n && typeof window.i18n.t === 'function') {
-    var val = window.i18n.t(key, 'en');
-    if (val && val !== key) return val;
-  }
-  return fallback;
-}
-
-/**
  * Convert backend itinerary format to the internal format used by renderTimeline/renderResultsMap.
  * Backend returns: {plan: [{day, date, attractions: [{id, name, suggestedTime, durationMinutes, notes}]}]}
  * Internal format: {days: [{dayNumber, attractions: [{id, name, time, duration, lat, lon, notes}]}]}
@@ -36,7 +22,7 @@ function normalizeItinerary(data) {
       var parsed = JSON.parse(cleanString);
       rawDays = parsed.plan || [];
     } catch (err) {
-      console.error('Failed to parse generated plan:', err);
+      console.error('Could not read the generated itinerary:', err);
     }
   }
 
@@ -259,7 +245,7 @@ function renderTimeline() {
 
     var label = document.createElement('div');
     label.className = 'timeline__day-label';
-    label.textContent = trEn('results.day', 'Day') + ' ' + day.dayNumber;
+    label.textContent = 'Day ' + day.dayNumber;
 
     header.appendChild(badge);
     header.appendChild(label);
@@ -278,8 +264,7 @@ function renderTimeline() {
 
       var meta = document.createElement('div');
       meta.className = 'timeline__item-meta';
-      meta.textContent = attr.time + ' \u2022 ' + attr.duration +
-        ' ' + trEn('results.minutes', 'min');
+      meta.textContent = attr.time + ' • ' + attr.duration + ' min';
       if (attr.notes) {
         meta.textContent += ' \u2022 ' + attr.notes;
       }
@@ -356,7 +341,7 @@ function bindShareButton() {
   shareBtn.onclick = function () {
     var text = generatePlanText();
     window.utils.copyToClipboard(text).then(function () {
-      showToast(trEn('results.copied', 'Plan copied to clipboard!'));
+      showToast('Plan copied to clipboard!');
     });
   };
 }

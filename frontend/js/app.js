@@ -8,7 +8,6 @@ var state = {
   participantId: null,
   joinCode: null,
   isOrganizer: false,
-  language: 'en',
   nickname: '',
   destination: '',
   durationDays: 3,
@@ -103,7 +102,6 @@ var MOCK_ITINERARY = {
 // -- Initialization --
 
 document.addEventListener('DOMContentLoaded', function () {
-  initLanguage();
   bindNavigation();
   bindCreateForm();
   bindJoinForm();
@@ -113,30 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
   renderLanding();
 });
 
-// -- Language --
-
-function initLanguage() {
-  updateState({ language: 'en' });
-  localStorage.setItem('alignroute_lang', 'en');
-  window.i18n.applyTranslations('en');
-  updateLanguageToggle();
-}
-
-function toggleLanguage() {
-  updateState({ language: 'en' });
-  localStorage.setItem('alignroute_lang', 'en');
-  window.i18n.applyTranslations('en');
-  updateLanguageToggle();
-}
-
-function updateLanguageToggle() {
-  var btn = document.getElementById('lang-toggle');
-  if (btn) {
-    btn.textContent = window.i18n.t('nav.language', state.language);
-  }
-}
-
-// -- Navigation --
+// ── Navigation ────────────────────────────────────────────────────
 
 function bindNavigation() {
   var logo = document.getElementById('nav-logo');
@@ -144,11 +119,6 @@ function bindNavigation() {
     logo.addEventListener('click', function () {
       navigateTo('landing');
     });
-  }
-
-  var langBtn = document.getElementById('lang-toggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', toggleLanguage);
   }
 }
 
@@ -209,7 +179,7 @@ function bindHeroJoinCode() {
   function tryJoin() {
     var code = input.value.trim().toUpperCase();
     if (!code) {
-      showToast(window.i18n.t('hero.join.empty', state.language));
+      showToast('Please enter a team code.');
       return;
     }
     updateState({ joinCode: code });
@@ -233,14 +203,14 @@ function initDemoCard() {
   window.swipe.initSwipe(demoCard, {
     onSwipeRight: function () {
       if (demoResult) {
-        demoResult.textContent = window.i18n.t('demo.added', state.language);
+        demoResult.textContent = 'Added to your route!';
         demoResult.style.display = 'flex';
       }
       setTimeout(resetDemoCard, 1800);
     },
     onSwipeLeft: function () {
       if (demoResult) {
-        demoResult.textContent = window.i18n.t('demo.removed', state.language);
+        demoResult.textContent = 'Skipped';
         demoResult.style.display = 'flex';
       }
       setTimeout(resetDemoCard, 1800);
@@ -300,7 +270,7 @@ function bindCreateForm() {
     slider.addEventListener('input', function () {
       var days = parseInt(slider.value, 10);
       updateState({ durationDays: days });
-      valueDisplay.textContent = window.utils.formatDuration(days, state.language);
+      valueDisplay.textContent = window.utils.formatDuration(days);
     });
   }
 
@@ -330,7 +300,7 @@ function handleCreateSession() {
     submitBtn.innerHTML = '<span class="spinner"></span>';
   }
 
-  window.api.createSession(dest, duration, nickname, state.language)
+  window.api.createSession(dest, duration, nickname)
     .then(function (data) {
       updateState({
         sessionId: data.sessionId || data.id,
@@ -346,14 +316,14 @@ function handleCreateSession() {
       showLobby();
     })
     .catch(function (err) {
-      var message = (err && err.userMessage) || window.i18n.t('error.generic', state.language);
+      var message = (err && err.userMessage) || 'An error occurred. Please try again.';
       showToast(message);
     })
     .finally(function () {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = '';
-        submitBtn.textContent = window.i18n.t('create.submit', state.language);
+        submitBtn.textContent = 'Create session';
       }
     });
 }
@@ -397,7 +367,7 @@ function showJoinScreen(joinCode) {
       var orgEl = document.getElementById('join-organizer');
 
       if (destEl) destEl.textContent = data.destination;
-      if (durEl) durEl.textContent = data.durationDays + ' ' + window.i18n.t('join.days', state.language);
+      if (durEl) durEl.textContent = window.utils.formatDuration(data.durationDays);
 
       var organizerName = data.organizerName || '';
       if (!organizerName && Array.isArray(data.participants)) {
@@ -447,7 +417,7 @@ function handleJoinSession() {
       showLobby();
     })
     .catch(function (err) {
-      var message = (err && err.userMessage) || window.i18n.t('error.generic', state.language);
+      var message = (err && err.userMessage) || 'An error occurred. Please try again.';
       showToast(message);
     });
 }
@@ -498,9 +468,9 @@ function connectSignalR() {
 
   window.hub.on('ConnectionState', function (data) {
     if (data.state === 'reconnecting') {
-      showToast('Connection lost - reconnecting...');
+      showToast('Connection lost. Reconnecting...');
     } else if (data.state === 'disconnected') {
-      showToast(window.i18n.t('error.network', state.language));
+      showToast('Could not connect to the server.');
     }
   });
 
@@ -525,7 +495,7 @@ function showLobby() {
   if (copyBtn) {
     copyBtn.onclick = function () {
       window.utils.copyToClipboard(state.joinCode).then(function () {
-        showToast(window.i18n.t('lobby.copied', state.language));
+        showToast('Copied!');
       });
     };
   }
@@ -574,7 +544,7 @@ function renderLobbyParticipants() {
     if (isYou) {
       var youTag = document.createElement('span');
       youTag.className = 'lobby__participant-you';
-      youTag.textContent = window.i18n.t('lobby.you', state.language);
+      youTag.textContent = '(You)';
       li.appendChild(youTag);
     }
 
@@ -604,7 +574,7 @@ function handleStartExploration() {
       }
     })
     .catch(function (err) {
-      var msg = (err && err.userMessage) || window.i18n.t('error.network', state.language);
+      var msg = (err && err.userMessage) || 'Could not connect to the server.';
       showToast(msg);
       // Mock mode fallback when backend unreachable
       updateState({ attractions: MOCK_ATTRACTIONS });
@@ -613,7 +583,7 @@ function handleStartExploration() {
     .finally(function () {
       if (startBtn) {
         startBtn.disabled = false;
-        startBtn.textContent = window.i18n.t('lobby.start', state.language);
+        startBtn.textContent = 'Start exploration';
       }
     });
 }
@@ -635,7 +605,7 @@ function loadAttractions() {
       showVoting();
     })
     .catch(function (err) {
-      var msg = (err && err.userMessage) || window.i18n.t('error.network', state.language);
+      var msg = (err && err.userMessage) || 'Could not connect to the server.';
       showToast(msg);
       updateState({ attractions: MOCK_ATTRACTIONS });
       showVoting();

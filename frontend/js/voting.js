@@ -12,13 +12,13 @@ function showVoting() {
   var doneBtn = document.getElementById('voting-done-btn');
   if (doneBtn) {
     doneBtn.disabled = false;
-    doneBtn.textContent = window.i18n.t('voting.done', state.language);
+    doneBtn.textContent = 'Done voting';
   }
 
   var endBtn = document.getElementById('voting-end-btn');
   if (endBtn) {
     endBtn.disabled = false;
-    endBtn.textContent = window.i18n.t('voting.end', state.language);
+    endBtn.textContent = 'End voting';
   }
 
   renderExclusionChips();
@@ -52,7 +52,7 @@ function bindVotingButtons() {
     doneBtn.addEventListener('click', function () {
       window.api.markDone(state.sessionId, state.participantId).catch(function () {});
       doneBtn.disabled = true;
-      doneBtn.textContent = window.i18n.t('voting.waiting', state.language);
+      doneBtn.textContent = 'Waiting for results...';
     });
   }
 
@@ -88,10 +88,7 @@ function updateVotingProgress() {
 
   var progressText = document.getElementById('voting-progress-text');
   if (progressText) {
-    progressText.textContent = window.i18n.t('voting.progress', state.language, {
-      current: current.toString(),
-      total: total.toString(),
-    });
+    progressText.textContent = current + '/' + total + ' cards';
   }
 
   var progressFill = document.getElementById('voting-progress-fill');
@@ -130,7 +127,7 @@ function renderCurrentCard() {
   if (state.currentCardIndex >= filtered.length) {
     var emptyDiv = document.createElement('div');
     emptyDiv.className = 'card-stack__empty';
-    emptyDiv.textContent = window.i18n.t('voting.no.cards', state.language);
+    emptyDiv.textContent = 'No cards to vote on';
     stack.appendChild(emptyDiv);
     updateVotingProgress();
     return;
@@ -288,7 +285,7 @@ function recordVote(isPositive) {
   window.api.castVote(state.sessionId, state.participantId, attraction.id, isPositive)
     .catch(function (err) {
       console.error('Failed to cast vote:', err);
-      showToast((err && err.userMessage) || window.i18n.t('error.generic', state.language));
+      showToast((err && err.userMessage) || 'An error occurred. Please try again.');
     });
 
   renderCurrentCard();

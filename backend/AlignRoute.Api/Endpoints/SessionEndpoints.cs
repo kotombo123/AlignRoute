@@ -23,7 +23,6 @@ public static class SessionEndpoints
             {
                 Destination = req.Destination,
                 DurationDays = req.DurationDays,
-                Language = req.Language,
                 JoinCode = joinCode,
                 Status = "Created"
             };
@@ -245,7 +244,10 @@ public static class SessionEndpoints
                 .ToListAsync();
 
             var votes = await db.Votes
-                .Where(v => v.SessionId == id)
+                .Where(v => v.SessionId == id ||
+                    (v.SessionId == 0 &&
+                     db.Attractions.Any(a => a.Id == v.AttractionId && a.SessionId == id) &&
+                     db.Participants.Any(p => p.Id == v.ParticipantId && p.SessionId == id)))
                 .ToListAsync();
 
             var totalParticipants = await db.Participants
@@ -318,7 +320,7 @@ public static class SessionEndpoints
             var mockItinerary = new Itinerary
             {
                 SessionId = id,
-                PlanJson = "{ \"message\": \"This is a mock generated plan. LLM integration is on the way.\" }"
+                PlanJson = "{ \"message\": \"This is a placeholder itinerary. Planner integration is in progress.\" }"
             };
 
             db.Itineraries.Add(mockItinerary);
@@ -347,6 +349,6 @@ public static class SessionEndpoints
     }
 }
 
-public record CreateSessionRequest(string Destination, int DurationDays, string Language, string OrganizerNickname);
+public record CreateSessionRequest(string Destination, int DurationDays, string OrganizerNickname);
 public record JoinSessionRequest(string Nickname);
 public record VoteRequest(int ParticipantId, int AttractionId, bool IsPositive);

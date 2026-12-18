@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Colosseum", "category": "Monument" },
+  { "id": 2, "name": "Borghese Gallery", "category": "Culture" },
+  { "id": 3, "name": "Pantheon", "category": "Monument" },
+  { "id": 4, "name": "Piazza Navona", "category": "Monument" }
+]

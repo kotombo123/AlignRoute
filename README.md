@@ -4,7 +4,7 @@ Aplikacja webowa do wspólnego planowania grupowych wycieczek: organizator tworz
 
 ## Co obecnie działa w repo
 
-* **Backend (`backend/AlignRoute.Api/`, .NET 9, Minimal API + EF Core + SQLite + SignalR):**
+* **Backend (`backend/AlignRoute.Api/`, .NET 10, Minimal API + EF Core + SQLite + SignalR):**
   * Tworzenie i dołączanie do sesji kodem (`/api/sessions`), głosowanie (`/vote`), oznaczanie końca głosowania (`/done`), healthcheck (`/api/health`) oraz hub SignalR (`/hub`).
   * `ExplorerAgent` (`/api/sessions/{id}/explore`) — generuje listę atrakcji przez PSNC LLM API (`gpt-oss_120b`).
   * Generowanie planu (`/api/sessions/{id}/generate-plan`) zwraca obecnie statyczny mock JSON (właściwy AI-Planista w budowie — patrz [PLAN_ROZWOJU.md](PLAN_ROZWOJU.md)).
@@ -15,7 +15,7 @@ Aplikacja webowa do wspólnego planowania grupowych wycieczek: organizator tworz
 
 ## Wymagania
 
-* [.NET 9 SDK](https://dotnet.microsoft.com/download)
+* [.NET 10 SDK](https://dotnet.microsoft.com/download)
 * [Caddy](https://caddyserver.com/docs/install) (np. `winget install CaddyServer.Caddy` na Windows lub `brew install caddy` na macOS)
 * Klucz API do PSNC (`llm.hpc.psnc.pl`) — wymagany do generowania atrakcji przez `ExplorerAgent`
 

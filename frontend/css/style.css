@@ -157,12 +157,6 @@ p {
   user-select: none;
 }
 
-.nav__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 /* ── Hero Section — "Striped card beside the room" ─────────────── */
 
 .hero {
